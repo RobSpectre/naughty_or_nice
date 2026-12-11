@@ -149,6 +149,9 @@ html::-webkit-scrollbar { display:none; }
   font:600 clamp(60px,12vw,86px)/.92 var(--serif);
   text-transform:uppercase; letter-spacing:.035em; transform:rotate(-7deg);
 }
+.personal-card #card-verdict.stamp-naughty {
+  color:var(--wine); font-size:clamp(26px,8vw,62px); gap:6px; padding-inline:10px;
+}
 .verdict-stamp .icon { width:18px; height:18px; stroke-width:2; }
 .snow-flurry { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
 .snow-flurry svg { position:absolute; top:0; height:auto; aspect-ratio:1; color:var(--ice); opacity:0; }

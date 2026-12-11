@@ -72,7 +72,7 @@ const registry = firstNames.flatMap(first => surnames.map(last => {
 })).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
 const personalEntries = partyGuests.map((guest, index) => ({
-  ...guest, number: registry.length + index + 1, verdict: "Nice",
+  verdict: "Nice", ...guest, number: registry.length + index + 1,
   words: [...normalize(guest.name).split(/[ -]+/), normalize(guest.name).replace(/-/g, "")]
 }));
 
@@ -235,10 +235,12 @@ function showPersonalNote(guest) {
 }
 
 function landStamp(guest) {
-  showReading(guest.verdict, "nice", guest.verdictOnly ? "" : "You’re on the Nice list this Christmas.");
+  const tone = guest.verdict.toLowerCase();
+  const message = guest.verdictNote ?? `You’re on the ${guest.verdict} list this Christmas.`;
+  showReading(guest.verdict, tone, guest.verdictOnly ? "" : message);
   const stamp = byId("card-verdict");
-  stamp.className = "verdict-stamp";
-  stamp.insertAdjacentHTML("beforeend", icon("star"));
+  stamp.className = "verdict-stamp stamp-" + tone;
+  stamp.append(stamp.firstElementChild.cloneNode(true));
   if (reducedMotion.matches) return;
   for (let i = 0; i < 18; i++) {
     const flake = document.createElementNS("http://www.w3.org/2000/svg", "svg");

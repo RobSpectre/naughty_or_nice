@@ -16,7 +16,7 @@ Open the printed address in Safari or Chrome on the tablet. Leave the register t
 
 ## Using the register
 
-Swipe down to load more names, or type the beginning of a first name, surname, or both in either order. The Nice and Naughty filters work with the search. Tap a guest to show their card. Apache and Pixie receive their Nice stamp as soon as their card opens. For the other personal cards, tap through three nice notes followed by three naughty notes. Tap the card once more to start the pause. Santa’s Nice stamp lands with a flurry of snow. Close the card to return to the same place.
+Swipe down to load more names, or type the beginning of a first name, surname, or both in either order. The Nice and Naughty filters work with the search. Tap a guest to show their card. Apache and Pixie receive their Nice stamp as soon as their card opens. For the other personal cards, tap through three nice notes followed by three naughty notes. Tap the card once more to start the pause. Santa’s verdict stamp lands with a flurry of snow. Close the card to return to the same place.
 
 ## Development
 

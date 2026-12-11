@@ -16,6 +16,8 @@ const partyGuests = [
   },
   {
     name: "Emrah Sulman",
+    verdict: "Naughty",
+    verdictNote: "Your gifts didn’t arrive in time.",
     nice: [
       "Generously provided the warmth of his hospitality on numerous occasions throughout the year.",
       "Served as a warm bed for Apache, Pixie and Ada.",
@@ -55,6 +57,8 @@ const partyGuests = [
   },
   {
     name: "Elinor Foote",
+    verdict: "Naughty",
+    verdictNote: "Your gifts didn’t arrive in time.",
     nice: [
       "Helped your sister move out of her old apartment without alerting the psycho landlady to the use of power tools.",
       "Completed your masters in American Studies.",

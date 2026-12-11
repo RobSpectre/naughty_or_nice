@@ -252,6 +252,9 @@ html::-webkit-scrollbar { display:none; }
   font:600 clamp(60px,12vw,86px)/.92 var(--serif);
   text-transform:uppercase; letter-spacing:.035em; transform:rotate(-7deg);
 }
+.personal-card #card-verdict.stamp-naughty {
+  color:var(--wine); font-size:clamp(26px,8vw,62px); gap:6px; padding-inline:10px;
+}
 .verdict-stamp .icon { width:18px; height:18px; stroke-width:2; }
 .snow-flurry { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
 .snow-flurry svg { position:absolute; top:0; height:auto; aspect-ratio:1; color:var(--ice); opacity:0; }
@@ -366,6 +369,8 @@ const partyGuests = [
   },
   {
     name: "Emrah Sulman",
+    verdict: "Naughty",
+    verdictNote: "Your gifts didn’t arrive in time.",
     nice: [
       "Generously provided the warmth of his hospitality on numerous occasions throughout the year.",
       "Served as a warm bed for Apache, Pixie and Ada.",
@@ -405,6 +410,8 @@ const partyGuests = [
   },
   {
     name: "Elinor Foote",
+    verdict: "Naughty",
+    verdictNote: "Your gifts didn’t arrive in time.",
     nice: [
       "Helped your sister move out of her old apartment without alerting the psycho landlady to the use of power tools.",
       "Completed your masters in American Studies.",
@@ -522,7 +529,7 @@ const registry = firstNames.flatMap(first => surnames.map(last => {
 })).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
 const personalEntries = partyGuests.map((guest, index) => ({
-  ...guest, number: registry.length + index + 1, verdict: "Nice",
+  verdict: "Nice", ...guest, number: registry.length + index + 1,
   words: [...normalize(guest.name).split(/[ -]+/), normalize(guest.name).replace(/-/g, "")]
 }));
 
@@ -685,10 +692,12 @@ function showPersonalNote(guest) {
 }
 
 function landStamp(guest) {
-  showReading(guest.verdict, "nice", guest.verdictOnly ? "" : "You’re on the Nice list this Christmas.");
+  const tone = guest.verdict.toLowerCase();
+  const message = guest.verdictNote ?? `You’re on the ${guest.verdict} list this Christmas.`;
+  showReading(guest.verdict, tone, guest.verdictOnly ? "" : message);
   const stamp = byId("card-verdict");
-  stamp.className = "verdict-stamp";
-  stamp.insertAdjacentHTML("beforeend", icon("star"));
+  stamp.className = "verdict-stamp stamp-" + tone;
+  stamp.append(stamp.firstElementChild.cloneNode(true));
   if (reducedMotion.matches) return;
   for (let i = 0; i < 18; i++) {
     const flake = document.createElementNS("http://www.w3.org/2000/svg", "svg");
