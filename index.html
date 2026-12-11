@@ -64,11 +64,15 @@
       <svg class="card-snow" aria-hidden="true"><use href="#snow"/></svg>
       <p class="card-number"></p>
       <h2 id="card-name"></h2>
-      <span id="card-verdict" class="badge"></span>
-      <p id="card-note"></p>
+      <div id="card-reading" aria-live="polite" aria-atomic="true">
+        <span id="card-verdict" class="badge"></span>
+        <p id="card-note"></p>
+      </div>
+      <button class="plain" id="next-note" hidden></button>
       <p class="signature">Santa Claus</p>
     </div>
   </dialog>
+  <script src="party-guests.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

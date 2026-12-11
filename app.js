@@ -71,6 +71,11 @@ const registry = firstNames.flatMap(first => surnames.map(last => {
     order: hashName("Register " + name) };
 })).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
+const personalEntries = partyGuests.map((guest, index) => ({
+  ...guest, number: registry.length + index + 1, verdict: "Nice",
+  words: [...normalize(guest.name).split(/[ -]+/), normalize(guest.name).replace(/-/g, "")]
+}));
+
 registry.forEach((guest, index) => { guest.number = index + 1; });
 
 const byId = id => document.getElementById(id);
@@ -82,6 +87,12 @@ const card = byId("card");
 const filters = Array.from(document.querySelectorAll("[data-filter]"));
 const height = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--entry-height"), 10);
 const overscan = 7;
+const batchSize = 64;
+let loaded = 0;
+let noteIndex = 0;
+let verdictTimer;
+const nextNote = byId("next-note");
+const toolbar = document.querySelector(".tools");
 let selectedFilter = "All";
 let matches = registry;
 let firstRendered = -1;
@@ -98,41 +109,71 @@ function verdictMarkup(verdict) {
 function entryNumber(guest) {
   return String(guest.number).padStart(4, "0");
 }
+function guestRow(index) {
+  const guest = matches[index];
+  const status = guest.nice ? "Sealed" : guest.verdict;
+  const label = guest.nice ? "Open Santa’s notes" : guest.note;
+  const row = document.createElement("div");
+  row.setAttribute("role", "listitem");
+  row.setAttribute("aria-posinset", index + 1);
+  row.setAttribute("aria-setsize", matches.length);
+  row.dataset.index = index;
+  // Names, notes and status labels come from the bundled registry.
+  row.innerHTML = `<button class="guest row-grid" data-index="${index}" aria-haspopup="dialog" aria-label="${guest.name}, ${status}. Open guest card">
+    <span class="number">${entryNumber(guest)}</span><span class="name">${guest.name}</span>
+    <span class="note">${label}</span><span class="badge ${status.toLowerCase()}">${guest.nice ? icon("book") + status : verdictMarkup(status)}</span>
+    ${icon("right", "chevron")}
+  </button>`;
+  return row;
+}
+
+function extendTo(count) {
+  loaded = Math.min(matches.length, Math.ceil(count / batchSize) * batchSize);
+  space.style.height = loaded * height + "px";
+}
+
 function draw() {
   scheduled = false;
-  const start = Math.max(0, Math.floor(scroll.scrollTop / height) - overscan);
-  const end = Math.min(matches.length, Math.ceil((scroll.scrollTop + scroll.clientHeight) / height) + overscan);
+  const offset = -space.getBoundingClientRect().top;
+  const bottom = Math.max(0, Math.ceil((offset + window.innerHeight) / height));
+  if (bottom + overscan >= loaded && loaded < matches.length) extendTo(bottom + batchSize);
+  const start = Math.max(0, Math.min(loaded, Math.floor(offset / height) - overscan));
+  const end = Math.min(loaded, bottom + overscan);
   if (start === firstRendered && end === lastRendered) return;
-  const focused = rows.contains(document.activeElement) ? document.activeElement.dataset.index : undefined;
+  for (const row of Array.from(rows.children)) {
+    const index = Number(row.dataset.index);
+    if (index < start || index >= end) {
+      if (row.contains(document.activeElement)) scroll.focus({preventScroll:true});
+      row.remove();
+    }
+  }
+  // Keep overlapping rows mounted so scrolling preserves focus and only new rows fade in.
+  let cursor = rows.firstElementChild;
+  for (let index = start; index < end; index++) {
+    if (cursor && Number(cursor.dataset.index) === index) cursor = cursor.nextElementSibling;
+    else rows.insertBefore(guestRow(index), cursor);
+  }
+  rows.style.transform = 'translateY(' + (start * height) + 'px)';
   firstRendered = start;
   lastRendered = end;
-  rows.style.transform = 'translateY(' + (start * height) + 'px)';
-  // All interpolated text comes from the bundled, fixed registry.
-  rows.innerHTML = matches.slice(start, end).map((guest, offset) => {
-    const index = start + offset;
-    return `<div role="listitem" aria-posinset="${index + 1}" aria-setsize="${matches.length}">
-      <button class="guest row-grid" data-index="${index}" aria-haspopup="dialog" aria-label="${guest.name}, ${guest.verdict}. Open guest card">
-        <span class="number">${entryNumber(guest)}</span><span class="name">${guest.name}</span>
-        <span class="note">${guest.note}</span><span class="badge ${guest.verdict.toLowerCase()}">${verdictMarkup(guest.verdict)}</span>
-        ${icon("right", "chevron")}
-      </button></div>`;
-  }).join("");
-  if (focused !== undefined) {
-    (rows.querySelector('[data-index="' + focused + '"]') || scroll).focus({preventScroll:true});
-  }
 }
 function scheduleDraw() {
   if (!scheduled) { scheduled = true; requestAnimationFrame(draw); }
 }
 function filterRegister() {
-  const terms = normalize(query.value).split(/\s+/).filter(Boolean);
-  matches = registry.filter(guest =>
-    (selectedFilter === "All" || selectedFilter === guest.verdict) &&
-    terms.every(term => guest.words.some(word => word.startsWith(term)))
+  const terms = normalize(query.value).split(/[\s-]+/).filter(Boolean);
+  const nameMatches = guest => terms.every(term => guest.words.some(word => word.startsWith(term)));
+  const ordinary = registry.filter(guest =>
+    (selectedFilter === "All" || selectedFilter === guest.verdict) && nameMatches(guest)
   );
+  // Personal cards appear during name lookup. Both verdict filters keep them sealed.
+  const personal = terms.length ? personalEntries.filter(nameMatches) : [];
+  const wasDeep = space.getBoundingClientRect().top < 0;
+  matches = personal.concat(ordinary);
+  rows.replaceChildren();
   firstRendered = -1;
-  scroll.scrollTop = 0;
-  space.style.height = matches.length * height + "px";
+  extendTo(batchSize);
+  if (wasDeep) document.querySelector(".register").scrollIntoView({block:"start"});
   byId("count").textContent = matches.length.toLocaleString("en-US") + (matches.length === 1 ? " name" : " names");
   byId("empty").hidden = matches.length !== 0;
   draw();
@@ -148,36 +189,77 @@ byId("reset").addEventListener("click", () => {
   filters[0].click();
   query.focus();
 });
-scroll.addEventListener("scroll", scheduleDraw, {passive:true});
-new ResizeObserver(scheduleDraw).observe(scroll);
+window.addEventListener("scroll", scheduleDraw, {passive:true});
+window.addEventListener("resize", scheduleDraw);
 
 function focusEntry(index) {
-  const top = index * height;
-  if (top < scroll.scrollTop) scroll.scrollTop = top;
-  else if (top + height > scroll.scrollTop + scroll.clientHeight) scroll.scrollTop = top + height - scroll.clientHeight;
+  if (index >= loaded) extendTo(index + 1);
+  const top = space.getBoundingClientRect().top + index * height;
+  const inset = toolbar.offsetHeight;
+  if (top < inset) window.scrollBy(0, top - inset);
+  else if (top + height > window.innerHeight) window.scrollBy(0, top + height - window.innerHeight);
   draw();
-  rows.querySelector('[data-index="' + index + '"]')?.focus({preventScroll:true});
+  rows.querySelector('button[data-index="' + index + '"]')?.focus({preventScroll:true});
 }
 scroll.addEventListener("keydown", event => {
-  const index = Number(event.target.closest(".guest")?.dataset.index ?? Math.floor(scroll.scrollTop / height));
+  const index = Number(event.target.closest(".guest")?.dataset.index ?? Math.max(0, Math.floor(-space.getBoundingClientRect().top / height)));
   const keys = {ArrowDown:index + 1, ArrowUp:index - 1, Home:0, End:matches.length - 1};
   if (matches.length && Object.hasOwn(keys, event.key)) {
     event.preventDefault();
     focusEntry(Math.max(0, Math.min(matches.length - 1, keys[event.key])));
   }
 });
+function showReading(label, tone, body, action = "") {
+  const badge = byId("card-verdict");
+  badge.className = "badge " + tone;
+  const symbol = {nice:"star", naughty:"coal", sealed:"book"}[tone];
+  badge.innerHTML = icon(symbol);
+  badge.append(label);
+  byId("card-note").textContent = body;
+  nextNote.textContent = action;
+  nextNote.hidden = !action;
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    byId("card-reading").animate([{opacity:0}, {opacity:1}], {duration:240});
+  }
+}
+
+function showPersonalNote(guest) {
+  const isNice = noteIndex < guest.nice.length;
+  const group = isNice ? guest.nice : guest.naughty;
+  const index = isNice ? noteIndex : noteIndex - guest.nice.length;
+  const tone = isNice ? "Nice" : "Naughty";
+  let action = "Next " + tone.toLowerCase() + " note";
+  if (index + 1 === group.length) action = isNice ? "Read the naughty notes" : "Ask Santa for the verdict";
+  showReading(tone + " note " + (index + 1) + " of " + group.length, tone.toLowerCase(), group[index], action);
+}
+
+nextNote.addEventListener("click", () => {
+  const guest = matches[openedIndex];
+  noteIndex++;
+  if (noteIndex < guest.nice.length + guest.naughty.length) {
+    showPersonalNote(guest);
+    return;
+  }
+  showReading("Checking twice…", "sealed", "Santa is weighing the evidence.");
+  byId("dismiss").focus({preventScroll:true});
+  verdictTimer = window.setTimeout(() => {
+    if (card.open) showReading(guest.verdict, "nice", "You’re on the Nice list this Christmas.");
+  }, 2400);
+});
+
 rows.addEventListener("click", event => {
   const button = event.target.closest(".guest");
   if (!button) return;
   openedIndex = Number(button.dataset.index);
   const guest = matches[openedIndex];
   byId("card-name").textContent = guest.name;
-  byId("card-note").textContent = guest.note;
   card.querySelector(".card-number").textContent = "Registry entry " + entryNumber(guest);
-  const badge = byId("card-verdict");
-  badge.className = "badge " + guest.verdict.toLowerCase();
-  badge.innerHTML = verdictMarkup(guest.verdict);
+  card.classList.toggle("personal-card", Boolean(guest.nice));
+  noteIndex = 0;
+  if (guest.nice) showPersonalNote(guest);
+  else showReading(guest.verdict, guest.verdict.toLowerCase(), guest.note);
   card.showModal();
+  if (guest.nice) nextNote.focus({preventScroll:true});
 });
 byId("dismiss").addEventListener("click", () => card.close());
 card.addEventListener("click", event => {
@@ -186,5 +268,8 @@ card.addEventListener("click", event => {
   if (event.clientX < bounds.left || event.clientX > bounds.right ||
       event.clientY < bounds.top || event.clientY > bounds.bottom) card.close();
 });
-card.addEventListener("close", () => focusEntry(openedIndex));
+card.addEventListener("close", () => {
+  clearTimeout(verdictTimer);
+  focusEntry(openedIndex);
+});
 filterRegister();
