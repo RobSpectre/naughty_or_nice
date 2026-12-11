@@ -78,5 +78,18 @@ const partyGuests = [
       "Continued racking up parking tickets in New York.",
       "Hurt Lance Stroll's feelings."
     ]
+  },
+  {
+    name: "Brock Randels",
+    nice: [
+      "You are the consummate servant leader and team player, putting the welfare of your crew above your own and literally saving a town in West Texas multiple times.",
+      "Expanding your responsibility with your new role reporting directly to the Chief Financial Officer of Blue Origin.",
+      "Growing from a distant relation to a dearly beloved, vital member of our extended family and a dear friend whose texts I look forward to almost every day."
+    ],
+    naughty: [
+      "Chirping every last person you see with cutting witticisms.",
+      "Going to China in a moment of profound geopolitical unrest and nearly avoiding getting sent to a political prison.",
+      "Hurting Lance Stroll's feelings."
+    ]
   }
 ];

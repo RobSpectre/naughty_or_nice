@@ -6,7 +6,7 @@
   --paper:#fbf8f0; --sheet:#fffdf7; --cover:#fcf6e9; --forest:#203e34; --green:#315440;
   --wine:#782a36; --muted:#6b695a; --gold:#aa8751; --foil:#e3c994; --rule:#d7cdb7; --fine:#e5dece;
   --tint:#f2eddf; --star-paper:#e9efdf; --coal-paper:#f7e6e2; --hover:#f4efdf;
-  --focus:#2d6278; --shade:rgb(40 32 20 / .12); --scrim:rgb(29 39 33 / .58);
+  --ice:#849ea3; --frost:#becdd1; --focus:#2d6278; --shade:rgb(40 32 20 / .12); --scrim:rgb(29 39 33 / .58);
   --serif:Cormorant, Georgia, serif; --body:system-ui, sans-serif; --text:Georgia, serif;
   --entry-height:64px;
 }
@@ -134,7 +134,41 @@ html::-webkit-scrollbar { display:none; }
 .personal-card #card-reading { min-height:168px; display:grid; align-content:center; justify-items:center; }
 .personal-card #card-note { font:600 25px/1.18 var(--serif); text-wrap:pretty; }
 .personal-card #card-verdict { font-size:15px; }
-#next-note { margin-top:16px; min-height:48px; }
+.personal-card .card-inside { position:relative; isolation:isolate; }
+.personal-card .dismiss { z-index:3; }
+#next-note {
+  position:absolute; inset:0; z-index:2; width:100%; height:100%;
+  padding:0; border:0; background:transparent; touch-action:manipulation;
+}
+#next-note:focus-visible { outline-offset:-4px; }
+#next-note:active { filter:none; }
+.personal-card #card-verdict.verdict-stamp {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:2px 20px 7px; margin:18px auto 22px;
+  color:var(--green); border:5px double currentColor; border-radius:6px;
+  font:600 clamp(60px,12vw,86px)/.92 var(--serif);
+  text-transform:uppercase; letter-spacing:.035em; transform:rotate(-7deg);
+}
+.verdict-stamp .icon { width:18px; height:18px; stroke-width:2; }
+.snow-flurry { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.snow-flurry svg { position:absolute; top:0; height:auto; aspect-ratio:1; color:var(--ice); opacity:0; }
+.snow-flurry svg:nth-child(3n) { color:var(--frost); }
+@keyframes stamp-land {
+  0% { opacity:0; transform:translateY(-40px) rotate(-14deg) scale(1.7); }
+  58% { opacity:1; transform:translateY(3px) rotate(-7deg) scale(.94); }
+  78% { transform:translateY(-2px) rotate(-7deg) scale(1.03); }
+  100% { transform:rotate(-7deg); }
+}
+@keyframes snow-drift {
+  0% { opacity:0; transform:translateY(-18px); }
+  14% { opacity:.9; }
+  75% { opacity:.7; }
+  100% { opacity:0; transform:translate(var(--drift),clamp(240px,45vh,420px)) rotate(105deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .verdict-stamp { animation:stamp-land 520ms cubic-bezier(.19,.85,.3,1) both; }
+  .snow-flurry svg { animation:snow-drift 1.55s ease-in-out both; }
+}
 @keyframes ink-in { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion:no-preference) {
   #rows > div, dialog[open] { animation:ink-in 240ms ease-out; }

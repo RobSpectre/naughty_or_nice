@@ -109,7 +109,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --paper:#fbf8f0; --sheet:#fffdf7; --cover:#fcf6e9; --forest:#203e34; --green:#315440;
   --wine:#782a36; --muted:#6b695a; --gold:#aa8751; --foil:#e3c994; --rule:#d7cdb7; --fine:#e5dece;
   --tint:#f2eddf; --star-paper:#e9efdf; --coal-paper:#f7e6e2; --hover:#f4efdf;
-  --focus:#2d6278; --shade:rgb(40 32 20 / .12); --scrim:rgb(29 39 33 / .58);
+  --ice:#849ea3; --frost:#becdd1; --focus:#2d6278; --shade:rgb(40 32 20 / .12); --scrim:rgb(29 39 33 / .58);
   --serif:Cormorant, Georgia, serif; --body:system-ui, sans-serif; --text:Georgia, serif;
   --entry-height:64px;
 }
@@ -237,7 +237,41 @@ html::-webkit-scrollbar { display:none; }
 .personal-card #card-reading { min-height:168px; display:grid; align-content:center; justify-items:center; }
 .personal-card #card-note { font:600 25px/1.18 var(--serif); text-wrap:pretty; }
 .personal-card #card-verdict { font-size:15px; }
-#next-note { margin-top:16px; min-height:48px; }
+.personal-card .card-inside { position:relative; isolation:isolate; }
+.personal-card .dismiss { z-index:3; }
+#next-note {
+  position:absolute; inset:0; z-index:2; width:100%; height:100%;
+  padding:0; border:0; background:transparent; touch-action:manipulation;
+}
+#next-note:focus-visible { outline-offset:-4px; }
+#next-note:active { filter:none; }
+.personal-card #card-verdict.verdict-stamp {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:2px 20px 7px; margin:18px auto 22px;
+  color:var(--green); border:5px double currentColor; border-radius:6px;
+  font:600 clamp(60px,12vw,86px)/.92 var(--serif);
+  text-transform:uppercase; letter-spacing:.035em; transform:rotate(-7deg);
+}
+.verdict-stamp .icon { width:18px; height:18px; stroke-width:2; }
+.snow-flurry { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.snow-flurry svg { position:absolute; top:0; height:auto; aspect-ratio:1; color:var(--ice); opacity:0; }
+.snow-flurry svg:nth-child(3n) { color:var(--frost); }
+@keyframes stamp-land {
+  0% { opacity:0; transform:translateY(-40px) rotate(-14deg) scale(1.7); }
+  58% { opacity:1; transform:translateY(3px) rotate(-7deg) scale(.94); }
+  78% { transform:translateY(-2px) rotate(-7deg) scale(1.03); }
+  100% { transform:rotate(-7deg); }
+}
+@keyframes snow-drift {
+  0% { opacity:0; transform:translateY(-18px); }
+  14% { opacity:.9; }
+  75% { opacity:.7; }
+  100% { opacity:0; transform:translate(var(--drift),clamp(240px,45vh,420px)) rotate(105deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .verdict-stamp { animation:stamp-land 520ms cubic-bezier(.19,.85,.3,1) both; }
+  .snow-flurry svg { animation:snow-drift 1.55s ease-in-out both; }
+}
 @keyframes ink-in { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion:no-preference) {
   #rows > div, dialog[open] { animation:ink-in 240ms ease-out; }
@@ -308,7 +342,8 @@ html::-webkit-scrollbar { display:none; }
         <span id="card-verdict" class="badge"></span>
         <p id="card-note"></p>
       </div>
-      <button class="plain" id="next-note" hidden></button>
+      <button id="next-note" aria-label="Read the next note" hidden></button>
+      <div class="snow-flurry" aria-hidden="true"></div>
       <p class="signature">Santa Claus</p>
     </div>
   </dialog>
@@ -392,6 +427,19 @@ const partyGuests = [
       "Displayed remarkable latency in response times to your sister's texts.",
       "Continued racking up parking tickets in New York.",
       "Hurt Lance Stroll's feelings."
+    ]
+  },
+  {
+    name: "Brock Randels",
+    nice: [
+      "You are the consummate servant leader and team player, putting the welfare of your crew above your own and literally saving a town in West Texas multiple times.",
+      "Expanding your responsibility with your new role reporting directly to the Chief Financial Officer of Blue Origin.",
+      "Growing from a distant relation to a dearly beloved, vital member of our extended family and a dear friend whose texts I look forward to almost every day."
+    ],
+    naughty: [
+      "Chirping every last person you see with cutting witticisms.",
+      "Going to China in a moment of profound geopolitical unrest and nearly avoiding getting sent to a political prison.",
+      "Hurting Lance Stroll's feelings."
     ]
   }
 ];
@@ -609,18 +657,18 @@ scroll.addEventListener("keydown", event => {
     focusEntry(Math.max(0, Math.min(matches.length - 1, keys[event.key])));
   }
 });
-function showReading(label, tone, body, action = "") {
+const reading = byId("card-reading");
+const flurry = card.querySelector(".snow-flurry");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let noteFade;
+
+function showReading(label, tone, body) {
   const badge = byId("card-verdict");
   badge.className = "badge " + tone;
   const symbol = {nice:"star", naughty:"coal", sealed:"book"}[tone];
   badge.innerHTML = icon(symbol);
   badge.append(label);
   byId("card-note").textContent = body;
-  nextNote.textContent = action;
-  nextNote.hidden = !action;
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    byId("card-reading").animate([{opacity:0}, {opacity:1}], {duration:240});
-  }
 }
 
 function showPersonalNote(guest) {
@@ -628,23 +676,54 @@ function showPersonalNote(guest) {
   const group = isNice ? guest.nice : guest.naughty;
   const index = isNice ? noteIndex : noteIndex - guest.nice.length;
   const tone = isNice ? "Nice" : "Naughty";
-  let action = "Next " + tone.toLowerCase() + " note";
-  if (index + 1 === group.length) action = isNice ? "Read the naughty notes" : "Ask Santa for the verdict";
-  showReading(tone + " note " + (index + 1) + " of " + group.length, tone.toLowerCase(), group[index], action);
+  showReading(tone + " note " + (index + 1) + " of " + group.length, tone.toLowerCase(), group[index]);
+  nextNote.setAttribute("aria-label", !isNice && index + 1 === group.length ? "Reveal Santa’s verdict" : "Read the next note");
 }
 
-nextNote.addEventListener("click", () => {
+function landStamp(guest) {
+  if (!card.open) return;
+  showReading(guest.verdict, "nice", "You’re on the Nice list this Christmas.");
+  const stamp = byId("card-verdict");
+  stamp.className = "verdict-stamp";
+  stamp.insertAdjacentHTML("beforeend", icon("star"));
+  if (reducedMotion.matches) return;
+  for (let i = 0; i < 18; i++) {
+    const flake = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    flake.innerHTML = '<use href="#snow"/>';
+    flake.style.left = ((i + 0.5) / 18 * 100) + "%";
+    flake.style.width = (9 + Math.random() * 13) + "px";
+    flake.style.setProperty("--drift", (Math.random() * 72 - 36) + "px");
+    flake.style.animationDelay = (0.16 + Math.random() * 0.35) + "s";
+    flake.addEventListener("animationend", () => flake.remove(), {once:true});
+    flurry.append(flake);
+  }
+}
+
+function advanceReading() {
   const guest = matches[openedIndex];
   noteIndex++;
   if (noteIndex < guest.nice.length + guest.naughty.length) {
     showPersonalNote(guest);
+  } else {
+    nextNote.hidden = true;
+    byId("dismiss").focus({preventScroll:true});
+    showReading("Checking twice…", "sealed", "Santa is weighing the evidence.");
+    verdictTimer = window.setTimeout(() => landStamp(guest), 2400);
+  }
+}
+
+nextNote.addEventListener("click", () => {
+  if (noteFade || nextNote.hidden) return;
+  if (reducedMotion.matches) {
+    advanceReading();
     return;
   }
-  showReading("Checking twice…", "sealed", "Santa is weighing the evidence.");
-  byId("dismiss").focus({preventScroll:true});
-  verdictTimer = window.setTimeout(() => {
-    if (card.open) showReading(guest.verdict, "nice", "You’re on the Nice list this Christmas.");
-  }, 2400);
+  noteFade = reading.animate([{opacity:1}, {opacity:0}], {duration:150, easing:"ease-in"});
+  noteFade.onfinish = () => {
+    advanceReading();
+    noteFade = reading.animate([{opacity:0}, {opacity:1}], {duration:260, easing:"ease-out"});
+    noteFade.onfinish = () => { noteFade = null; };
+  };
 });
 
 rows.addEventListener("click", event => {
@@ -656,6 +735,7 @@ rows.addEventListener("click", event => {
   card.querySelector(".card-number").textContent = "Registry entry " + entryNumber(guest);
   card.classList.toggle("personal-card", Boolean(guest.nice));
   noteIndex = 0;
+  nextNote.hidden = !guest.nice;
   if (guest.nice) showPersonalNote(guest);
   else showReading(guest.verdict, guest.verdict.toLowerCase(), guest.note);
   card.showModal();
@@ -670,6 +750,12 @@ card.addEventListener("click", event => {
 });
 card.addEventListener("close", () => {
   clearTimeout(verdictTimer);
+  if (noteFade) {
+    noteFade.onfinish = null;
+    noteFade.cancel();
+    noteFade = null;
+  }
+  flurry.replaceChildren();
   focusEntry(openedIndex);
 });
 filterRegister();

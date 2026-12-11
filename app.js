@@ -209,18 +209,18 @@ scroll.addEventListener("keydown", event => {
     focusEntry(Math.max(0, Math.min(matches.length - 1, keys[event.key])));
   }
 });
-function showReading(label, tone, body, action = "") {
+const reading = byId("card-reading");
+const flurry = card.querySelector(".snow-flurry");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let noteFade;
+
+function showReading(label, tone, body) {
   const badge = byId("card-verdict");
   badge.className = "badge " + tone;
   const symbol = {nice:"star", naughty:"coal", sealed:"book"}[tone];
   badge.innerHTML = icon(symbol);
   badge.append(label);
   byId("card-note").textContent = body;
-  nextNote.textContent = action;
-  nextNote.hidden = !action;
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    byId("card-reading").animate([{opacity:0}, {opacity:1}], {duration:240});
-  }
 }
 
 function showPersonalNote(guest) {
@@ -228,23 +228,54 @@ function showPersonalNote(guest) {
   const group = isNice ? guest.nice : guest.naughty;
   const index = isNice ? noteIndex : noteIndex - guest.nice.length;
   const tone = isNice ? "Nice" : "Naughty";
-  let action = "Next " + tone.toLowerCase() + " note";
-  if (index + 1 === group.length) action = isNice ? "Read the naughty notes" : "Ask Santa for the verdict";
-  showReading(tone + " note " + (index + 1) + " of " + group.length, tone.toLowerCase(), group[index], action);
+  showReading(tone + " note " + (index + 1) + " of " + group.length, tone.toLowerCase(), group[index]);
+  nextNote.setAttribute("aria-label", !isNice && index + 1 === group.length ? "Reveal Santa’s verdict" : "Read the next note");
 }
 
-nextNote.addEventListener("click", () => {
+function landStamp(guest) {
+  if (!card.open) return;
+  showReading(guest.verdict, "nice", "You’re on the Nice list this Christmas.");
+  const stamp = byId("card-verdict");
+  stamp.className = "verdict-stamp";
+  stamp.insertAdjacentHTML("beforeend", icon("star"));
+  if (reducedMotion.matches) return;
+  for (let i = 0; i < 18; i++) {
+    const flake = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    flake.innerHTML = '<use href="#snow"/>';
+    flake.style.left = ((i + 0.5) / 18 * 100) + "%";
+    flake.style.width = (9 + Math.random() * 13) + "px";
+    flake.style.setProperty("--drift", (Math.random() * 72 - 36) + "px");
+    flake.style.animationDelay = (0.16 + Math.random() * 0.35) + "s";
+    flake.addEventListener("animationend", () => flake.remove(), {once:true});
+    flurry.append(flake);
+  }
+}
+
+function advanceReading() {
   const guest = matches[openedIndex];
   noteIndex++;
   if (noteIndex < guest.nice.length + guest.naughty.length) {
     showPersonalNote(guest);
+  } else {
+    nextNote.hidden = true;
+    byId("dismiss").focus({preventScroll:true});
+    showReading("Checking twice…", "sealed", "Santa is weighing the evidence.");
+    verdictTimer = window.setTimeout(() => landStamp(guest), 2400);
+  }
+}
+
+nextNote.addEventListener("click", () => {
+  if (noteFade || nextNote.hidden) return;
+  if (reducedMotion.matches) {
+    advanceReading();
     return;
   }
-  showReading("Checking twice…", "sealed", "Santa is weighing the evidence.");
-  byId("dismiss").focus({preventScroll:true});
-  verdictTimer = window.setTimeout(() => {
-    if (card.open) showReading(guest.verdict, "nice", "You’re on the Nice list this Christmas.");
-  }, 2400);
+  noteFade = reading.animate([{opacity:1}, {opacity:0}], {duration:150, easing:"ease-in"});
+  noteFade.onfinish = () => {
+    advanceReading();
+    noteFade = reading.animate([{opacity:0}, {opacity:1}], {duration:260, easing:"ease-out"});
+    noteFade.onfinish = () => { noteFade = null; };
+  };
 });
 
 rows.addEventListener("click", event => {
@@ -256,6 +287,7 @@ rows.addEventListener("click", event => {
   card.querySelector(".card-number").textContent = "Registry entry " + entryNumber(guest);
   card.classList.toggle("personal-card", Boolean(guest.nice));
   noteIndex = 0;
+  nextNote.hidden = !guest.nice;
   if (guest.nice) showPersonalNote(guest);
   else showReading(guest.verdict, guest.verdict.toLowerCase(), guest.note);
   card.showModal();
@@ -270,6 +302,12 @@ card.addEventListener("click", event => {
 });
 card.addEventListener("close", () => {
   clearTimeout(verdictTimer);
+  if (noteFade) {
+    noteFade.onfinish = null;
+    noteFade.cancel();
+    noteFade = null;
+  }
+  flurry.replaceChildren();
   focusEntry(openedIndex);
 });
 filterRegister();
