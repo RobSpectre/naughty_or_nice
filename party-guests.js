@@ -91,5 +91,7 @@ const partyGuests = [
       "Going to China in a moment of profound geopolitical unrest and nearly avoiding getting sent to a political prison.",
       "Hurting Lance Stroll's feelings."
     ]
-  }
+  },
+  { name: "Apache", verdictOnly: true },
+  { name: "Pixie", verdictOnly: true }
 ];

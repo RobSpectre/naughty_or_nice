@@ -112,7 +112,7 @@ function entryNumber(guest) {
 function guestRow(index) {
   const guest = matches[index];
   const status = guest.nice ? "Sealed" : guest.verdict;
-  const label = guest.nice ? "Open Santa’s notes" : guest.note;
+  const label = guest.nice ? "Open Santa’s notes" : (guest.note ?? "");
   const row = document.createElement("div");
   row.setAttribute("role", "listitem");
   row.setAttribute("aria-posinset", index + 1);
@@ -166,8 +166,10 @@ function filterRegister() {
   const ordinary = registry.filter(guest =>
     (selectedFilter === "All" || selectedFilter === guest.verdict) && nameMatches(guest)
   );
-  // Personal cards appear during name lookup. Both verdict filters keep them sealed.
-  const personal = terms.length ? personalEntries.filter(nameMatches) : [];
+  // Guests with sealed notes remain discoverable under either verdict filter.
+  const personal = terms.length ? personalEntries.filter(guest =>
+    nameMatches(guest) && (!guest.verdictOnly || selectedFilter === "All" || guest.verdict === selectedFilter)
+  ) : [];
   const wasDeep = space.getBoundingClientRect().top < 0;
   matches = personal.concat(ordinary);
   rows.replaceChildren();
@@ -233,8 +235,7 @@ function showPersonalNote(guest) {
 }
 
 function landStamp(guest) {
-  if (!card.open) return;
-  showReading(guest.verdict, "nice", "You’re on the Nice list this Christmas.");
+  showReading(guest.verdict, "nice", guest.verdictOnly ? "" : "You’re on the Nice list this Christmas.");
   const stamp = byId("card-verdict");
   stamp.className = "verdict-stamp";
   stamp.insertAdjacentHTML("beforeend", icon("star"));
@@ -260,7 +261,9 @@ function advanceReading() {
     nextNote.hidden = true;
     byId("dismiss").focus({preventScroll:true});
     showReading("Checking twice…", "sealed", "Santa is weighing the evidence.");
-    verdictTimer = window.setTimeout(() => landStamp(guest), 2400);
+    verdictTimer = window.setTimeout(() => {
+      if (card.open) landStamp(guest);
+    }, 2400);
   }
 }
 
@@ -285,10 +288,11 @@ rows.addEventListener("click", event => {
   const guest = matches[openedIndex];
   byId("card-name").textContent = guest.name;
   card.querySelector(".card-number").textContent = "Registry entry " + entryNumber(guest);
-  card.classList.toggle("personal-card", Boolean(guest.nice));
+  card.classList.toggle("personal-card", Boolean(guest.nice || guest.verdictOnly));
   noteIndex = 0;
   nextNote.hidden = !guest.nice;
-  if (guest.nice) showPersonalNote(guest);
+  if (guest.verdictOnly) landStamp(guest);
+  else if (guest.nice) showPersonalNote(guest);
   else showReading(guest.verdict, guest.verdict.toLowerCase(), guest.note);
   card.showModal();
   if (guest.nice) nextNote.focus({preventScroll:true});
