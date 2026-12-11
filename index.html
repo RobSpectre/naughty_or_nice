@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203e34">
+  <meta name="description" content="Browse Santa’s Christmas party register and find a guest’s Naughty or Nice verdict.">
+  <title>Naughty or Nice · North Pole Registry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="snow" viewBox="0 0 32 32">
+      <g id="arm" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M16 16V2m0 6-4-3m4 7-5-3m5-1 4-3m-4 7 5-3"/></g>
+      <use href="#arm" transform="rotate(60 16 16)"/><use href="#arm" transform="rotate(120 16 16)"/><use href="#arm" transform="rotate(180 16 16)"/><use href="#arm" transform="rotate(240 16 16)"/><use href="#arm" transform="rotate(300 16 16)"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3.6 4 4 2 4.7v13.5c3-1 7-1 10 1.3 3-2.3 7-2.3 10-1.3V4.7C19 3.8 15 4 12 6Zm0 0v13"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="6.5"/><path d="m15.3 15.3 5 5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.7 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2L3.1 9.2l6.2-.9Z"/></symbol>
+    <symbol id="coal" viewBox="0 0 24 24"><path d="m3 13 4-7 7-2 6 4 1 8-6 4-9-1Z"/><path d="m3 13 7 1 4-10m-4 10 5 6m-5-6 10-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1 8 3 10 11 12-8 1-10 4-11 12C11 16 8 13 1 12c8-2 10-4 11-12Z"/></symbol>
+  </svg>
+  <header class="mast"><div class="width mast-inner">
+    <span class="brand"><svg class="crest" aria-hidden="true"><use href="#snow"/></svg>North Pole Registry</span>
+    <span class="edition"><svg class="tiny" aria-hidden="true"><use href="#spark"/></svg>Christmas 2026</span>
+  </div></header>
+  <main>
+    <section class="cover" aria-labelledby="title"><div class="width cover-inner">
+      <img class="painting" src="assets/father-christmas.webp" width="1100" height="733" alt="" fetchpriority="high">
+      <div class="title-block">
+        <div class="flourish" aria-hidden="true"><i></i><svg><use href="#snow"/></svg><i></i></div>
+        <h1 id="title">Naughty or Nice</h1>
+        <p>Santa’s Christmas party list</p>
+        <div class="stars" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></div>
+      </div>
+    </div></section>
+    <section class="width register" aria-labelledby="register-title">
+      <div class="register-top">
+        <div class="register-name"><svg class="icon book" aria-hidden="true"><use href="#book"/></svg><h2 id="register-title">The guest register</h2></div>
+        <span id="count" role="status" aria-live="polite"></span>
+      </div>
+      <div class="tools">
+        <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" placeholder="Search by first or last name…" aria-label="Search by first or last name" autocomplete="off" spellcheck="false"></label>
+        <div class="filters" role="group" aria-label="Filter by verdict">
+          <button data-filter="All" aria-pressed="true">All names</button>
+          <button data-filter="Nice" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>Nice</button>
+          <button data-filter="Naughty" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#coal"/></svg>Naughty</button>
+        </div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head row-grid" aria-hidden="true"><span>No.</span><span>Guest name</span><span class="note">Santa’s note</span><span>Verdict</span><span></span></div>
+        <div id="scroll" tabindex="0" aria-label="Scrollable guest register" role="region"><div id="space"><div id="rows" role="list" aria-label="Guest names"></div></div>
+          <div id="empty" hidden><h3>No matching names</h3><p>Try a shorter name or search the whole register.</p><button id="reset" class="plain">Show all names</button></div>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to browse Santa’s register.</noscript>
+    </section>
+  </main>
+  <dialog id="card" aria-labelledby="card-name" aria-describedby="card-verdict card-note">
+    <button id="dismiss" aria-label="Close guest card" class="dismiss"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="card-inside">
+      <svg class="card-snow" aria-hidden="true"><use href="#snow"/></svg>
+      <p class="card-number"></p>
+      <h2 id="card-name"></h2>
+      <span id="card-verdict" class="badge"></span>
+      <p id="card-note"></p>
+      <p class="signature">Santa Claus</p>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

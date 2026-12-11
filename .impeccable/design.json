@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T22:25:11.664242+00:00",
+  "title": "Design System: North Pole Registry",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0039 89.7)",
+          "oklch(26% 0.0072 89.7)",
+          "oklch(37% 0.0099 89.7)",
+          "oklch(49% 0.0110 89.7)",
+          "oklch(60% 0.0110 89.7)",
+          "oklch(72% 0.0097 89.7)",
+          "oklch(84% 0.0068 89.7)",
+          "oklch(95% 0.0024 89.7)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "tonalRamp": [
+          "oklch(15% 0.0029 91.5)",
+          "oklch(26% 0.0053 91.5)",
+          "oklch(37% 0.0074 91.5)",
+          "oklch(49% 0.0082 91.5)",
+          "oklch(60% 0.0082 91.5)",
+          "oklch(72% 0.0072 91.5)",
+          "oklch(84% 0.0051 91.5)",
+          "oklch(95% 0.0018 91.5)"
+        ]
+      },
+      "cover": {
+        "role": "neutral",
+        "displayName": "Cover",
+        "tonalRamp": [
+          "oklch(15% 0.0064 86.1)",
+          "oklch(26% 0.0119 86.1)",
+          "oklch(37% 0.0165 86.1)",
+          "oklch(49% 0.0183 86.1)",
+          "oklch(60% 0.0183 86.1)",
+          "oklch(72% 0.0161 86.1)",
+          "oklch(84% 0.0114 86.1)",
+          "oklch(95% 0.0040 86.1)"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "tonalRamp": [
+          "oklch(15% 0.0142 170.3)",
+          "oklch(26% 0.0263 170.3)",
+          "oklch(37% 0.0365 170.3)",
+          "oklch(49% 0.0405 170.3)",
+          "oklch(60% 0.0405 170.3)",
+          "oklch(72% 0.0356 170.3)",
+          "oklch(84% 0.0251 170.3)",
+          "oklch(95% 0.0089 170.3)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Green",
+        "tonalRamp": [
+          "oklch(15% 0.0186 158.0)",
+          "oklch(26% 0.0345 158.0)",
+          "oklch(37% 0.0478 158.0)",
+          "oklch(49% 0.0531 158.0)",
+          "oklch(60% 0.0531 158.0)",
+          "oklch(72% 0.0467 158.0)",
+          "oklch(84% 0.0329 158.0)",
+          "oklch(95% 0.0117 158.0)"
+        ]
+      },
+      "wine": {
+        "role": "secondary",
+        "displayName": "Wine",
+        "tonalRamp": [
+          "oklch(15% 0.0382 14.2)",
+          "oklch(26% 0.0709 14.2)",
+          "oklch(37% 0.0982 14.2)",
+          "oklch(49% 0.1091 14.2)",
+          "oklch(60% 0.1091 14.2)",
+          "oklch(72% 0.0960 14.2)",
+          "oklch(84% 0.0676 14.2)",
+          "oklch(95% 0.0240 14.2)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0080 100.9)",
+          "oklch(26% 0.0149 100.9)",
+          "oklch(37% 0.0207 100.9)",
+          "oklch(49% 0.0230 100.9)",
+          "oklch(60% 0.0230 100.9)",
+          "oklch(72% 0.0202 100.9)",
+          "oklch(84% 0.0142 100.9)",
+          "oklch(95% 0.0051 100.9)"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Gold",
+        "tonalRamp": [
+          "oklch(15% 0.0292 77.3)",
+          "oklch(26% 0.0542 77.3)",
+          "oklch(37% 0.0750 77.3)",
+          "oklch(49% 0.0834 77.3)",
+          "oklch(60% 0.0834 77.3)",
+          "oklch(72% 0.0734 77.3)",
+          "oklch(84% 0.0517 77.3)",
+          "oklch(95% 0.0183 77.3)"
+        ]
+      },
+      "foil": {
+        "role": "tertiary",
+        "displayName": "Foil",
+        "tonalRamp": [
+          "oklch(15% 0.0262 84.7)",
+          "oklch(26% 0.0487 84.7)",
+          "oklch(37% 0.0674 84.7)",
+          "oklch(49% 0.0749 84.7)",
+          "oklch(60% 0.0749 84.7)",
+          "oklch(72% 0.0659 84.7)",
+          "oklch(84% 0.0465 84.7)",
+          "oklch(95% 0.0165 84.7)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0111 86.5)",
+          "oklch(26% 0.0206 86.5)",
+          "oklch(37% 0.0286 86.5)",
+          "oklch(49% 0.0317 86.5)",
+          "oklch(60% 0.0317 86.5)",
+          "oklch(72% 0.0279 86.5)",
+          "oklch(84% 0.0197 86.5)",
+          "oklch(95% 0.0070 86.5)"
+        ]
+      },
+      "fine": {
+        "role": "neutral",
+        "displayName": "Fine",
+        "tonalRamp": [
+          "oklch(15% 0.0080 87.2)",
+          "oklch(26% 0.0148 87.2)",
+          "oklch(37% 0.0205 87.2)",
+          "oklch(49% 0.0228 87.2)",
+          "oklch(60% 0.0228 87.2)",
+          "oklch(72% 0.0200 87.2)",
+          "oklch(84% 0.0141 87.2)",
+          "oklch(95% 0.0050 87.2)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "tonalRamp": [
+          "oklch(15% 0.0068 90.5)",
+          "oklch(26% 0.0126 90.5)",
+          "oklch(37% 0.0174 90.5)",
+          "oklch(49% 0.0193 90.5)",
+          "oklch(60% 0.0193 90.5)",
+          "oklch(72% 0.0170 90.5)",
+          "oklch(84% 0.0120 90.5)",
+          "oklch(95% 0.0043 90.5)"
+        ]
+      },
+      "star-paper": {
+        "role": "secondary",
+        "displayName": "Star Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0077 123.6)",
+          "oklch(26% 0.0144 123.6)",
+          "oklch(37% 0.0199 123.6)",
+          "oklch(49% 0.0221 123.6)",
+          "oklch(60% 0.0221 123.6)",
+          "oklch(72% 0.0195 123.6)",
+          "oklch(84% 0.0137 123.6)",
+          "oklch(95% 0.0049 123.6)"
+        ]
+      },
+      "coal-paper": {
+        "role": "secondary",
+        "displayName": "Coal Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0068 33.4)",
+          "oklch(26% 0.0126 33.4)",
+          "oklch(37% 0.0175 33.4)",
+          "oklch(49% 0.0194 33.4)",
+          "oklch(60% 0.0194 33.4)",
+          "oklch(72% 0.0171 33.4)",
+          "oklch(84% 0.0120 33.4)",
+          "oklch(95% 0.0043 33.4)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0076 92.5)",
+          "oklch(26% 0.0142 92.5)",
+          "oklch(37% 0.0197 92.5)",
+          "oklch(49% 0.0218 92.5)",
+          "oklch(60% 0.0218 92.5)",
+          "oklch(72% 0.0192 92.5)",
+          "oklch(84% 0.0135 92.5)",
+          "oklch(95% 0.0048 92.5)"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.0232 227.9)",
+          "oklch(26% 0.0432 227.9)",
+          "oklch(37% 0.0597 227.9)",
+          "oklch(49% 0.0664 227.9)",
+          "oklch(60% 0.0664 227.9)",
+          "oklch(72% 0.0584 227.9)",
+          "oklch(84% 0.0412 227.9)",
+          "oklch(95% 0.0146 227.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cover title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Register heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Guest names in rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Search and supporting text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Verdict labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "Guest card",
+        "value": "0 14px 50px rgb(40 32 20 / .12)",
+        "purpose": "Lift the open guest card above the ledger."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Compact ledger",
+        "value": "900px"
+      },
+      {
+        "name": "Stacked controls",
+        "value": "650px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Show all names",
+      "kind": "button",
+      "refersTo": "reset-button",
+      "description": "Restore the register from an empty search.",
+      "html": "<button class=\"ds-btn\">Show all names</button>",
+      "css": ".ds-btn{font:16px/1.45 system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:4px;color:var(--sheet,#fffdf7);background:var(--forest,#203e34);cursor:pointer}.ds-btn:focus-visible{outline:3px solid var(--focus,#2d6278);outline-offset:2px}.ds-btn:active{filter:brightness(.94)}"
+    },
+    {
+      "name": "Verdict filter",
+      "kind": "button",
+      "refersTo": "selected-filter",
+      "description": "Selected segment from the verdict filter.",
+      "html": "<button class=\"ds-btn\" aria-pressed=\"true\">All names</button>",
+      "css": ".ds-btn{font:550 14px system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:4px;color:var(--sheet,#fffdf7);background:var(--forest,#203e34);cursor:pointer}.ds-btn:focus-visible{outline:3px solid var(--focus,#2d6278);outline-offset:2px}.ds-btn:active{filter:brightness(.94)}"
+    },
+    {
+      "name": "Guest search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Search field with a focus ring around the label.",
+      "html": "<label class=\"ds-search\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10.2\" cy=\"10.2\" r=\"6.5\"/><path d=\"m15.3 15.3 5 5\"/></svg><input type=\"search\" aria-label=\"Search by first or last name\" placeholder=\"Search by first or last name…\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:12px;height:50px;padding:0 16px;background:var(--sheet,#fffdf7);border:1px solid var(--rule,#d7cdb7);border-radius:6px;color:var(--muted,#6b695a)}.ds-search svg{width:20px;height:20px}.ds-search input{min-width:0;flex:1;border:0;outline:none;background:transparent;font:16px system-ui,sans-serif;color:var(--forest,#203e34)}.ds-search:focus-within{outline:2px solid var(--focus,#2d6278);outline-offset:1px}"
+    },
+    {
+      "name": "Nice verdict",
+      "kind": "chip",
+      "refersTo": "nice-badge",
+      "description": "Verdict printed beside the guest’s name.",
+      "html": "<span class=\"ds-badge\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 2.7 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2L3.1 9.2l6.2-.9Z\"/></svg>Nice</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;font:600 13px/1.55 system-ui,sans-serif;color:var(--green,#315440);background:var(--star-paper,#e9efdf)}"
+    },
+    {
+      "name": "Naughty verdict",
+      "kind": "chip",
+      "refersTo": "naughty-badge",
+      "description": "Verdict printed beside the guest’s name.",
+      "html": "<span class=\"ds-badge\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 13 4-7 7-2 6 4 1 8-6 4-9-1Z\"/><path d=\"m3 13 7 1 4-10m-4 10 5 6m-5-6 10-6\"/></svg>Naughty</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;font:600 13px/1.55 system-ui,sans-serif;color:var(--wine,#782a36);background:var(--coal-paper,#f7e6e2)}"
+    },
+    {
+      "name": "Guest card",
+      "kind": "card",
+      "refersTo": "guest-card",
+      "description": "Detail sheet opened from a register entry.",
+      "html": "<article class=\"ds-card\"><div><small>Registry entry 0001</small><h2>Robin Bell</h2><span class=\"ds-badge\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 2.7 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2L3.1 9.2l6.2-.9Z\"/></svg>Nice</span><p>Shared the last biscuit.</p><em>Santa Claus</em></div></article>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;font:600 13px/1.55 system-ui,sans-serif;color:var(--green,#315440);background:var(--star-paper,#e9efdf)}.ds-card{max-width:420px;background:var(--cover,#fcf6e9);color:var(--forest,#203e34);padding:12px;border-radius:6px;text-align:center;box-shadow:0 14px 50px var(--shade,rgb(40 32 20 / .12))}.ds-card div{border:3px double var(--rule,#d7cdb7);padding:40px 16px 28px}.ds-card small{font:14px system-ui,sans-serif;color:var(--muted,#6b695a)}.ds-card h2{font:600 48px/1.15 var(--serif,Cormorant,Georgia,serif);color:var(--wine,#782a36);margin:8px 0 20px}.ds-card p,.ds-card em{font:italic 600 22px var(--serif,Cormorant,Georgia,serif)}.ds-card em{font-size:29px;color:var(--wine,#782a36)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An illustrated Christmas bookplate",
+    "overview": "A Father Christmas painting and gold snowflake frame the wine-colored title like the cover of a keepsake. The register below feels like its inside pages. An even column of names, short italic notes and fine horizontal rules make the list easy to scan at a party.",
+    "keyCharacteristics": [
+      "Cream paper and forest-green ink",
+      "A painted cover with gold ornaments",
+      "Serif names and italic notes over ruled rows"
+    ],
+    "rules": [
+      {
+        "name": "The Verdict Rule",
+        "body": "Pair each verdict with its written name and its emblem, a star for Nice and a lump of coal for Naughty.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do carry the cover’s double rules into the guest card.",
+      "Do retain the individual note in the guest card on small screens."
+    ],
+    "donts": [
+      "Don’t use a verdict color on its own.",
+      "Don’t add a separate shadow to each ledger row."
+    ]
+  }
+}
